@@ -1,3 +1,14 @@
+## 0.27.2
+
+### `justify-content` works on UIToolkit again
+
+`@reactunity/renderer`, `com.reactunity.core`
+
+Since 0.24.0, every `justify-content` value on UIToolkit landed one step off: `center` laid out as
+`flex-end`, `end` and `flex-end` as `space-between`, and so on. Yoga's upgrade added an `Auto` member
+at the front of its justify enum, and UIToolkit was casting that enum to its own `Justify` by number.
+The two are now matched by name. UGUI was not affected.
+
 ## 0.27.1
 
 ### A custom Vite previewer lives in `previewer/`, not `public/previewer/`
