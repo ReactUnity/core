@@ -162,6 +162,27 @@ namespace ReactUnity.UIToolkit
             else return StyleKeyword.Null;
         }
 
+        // Matched by name: YogaJustify starts with Auto, so a numeric cast is off by one, and
+        // SpaceEvenly only exists in newer editors.
+        static readonly Dictionary<YogaJustify, Justify> JustifyMap = BuildJustifyMap();
+
+        static Dictionary<YogaJustify, Justify> BuildJustifyMap()
+        {
+            var map = new Dictionary<YogaJustify, Justify>();
+            foreach (YogaJustify value in Enum.GetValues(typeof(YogaJustify)))
+                if (Enum.TryParse(value.ToString(), out Justify justify)) map[value] = justify;
+            map[YogaJustify.Start] = Justify.FlexStart;
+            map[YogaJustify.End] = Justify.FlexEnd;
+            if (!map.ContainsKey(YogaJustify.SpaceEvenly)) map[YogaJustify.SpaceEvenly] = Justify.SpaceAround;
+            return map;
+        }
+
+        public static StyleEnum<Justify> GetStyleJustify(NodeStyle style, StyleProperty<YogaJustify> prop)
+        {
+            if (!style.HasValue(prop)) return StyleKeyword.Null;
+            return JustifyMap.TryGetValue(style.GetStyleValue<YogaJustify>(prop), out var justify) ? justify : Justify.FlexStart;
+        }
+
         public static StyleEnum<T> GetStyleBoolToEnum<T>(NodeStyle style, StyleProperty<bool> prop, T trueValue, T falseValue) where T : struct, IConvertible
         {
             if (style.HasValue(prop)) return style.GetStyleValue<bool>(prop) ? trueValue : falseValue;
