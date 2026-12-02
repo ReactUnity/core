@@ -2,6 +2,8 @@
 packages:
   upm:com.reactunity.core:
     type: patch
+  npm:@reactunity/renderer:
+    type: patch
 ---
 
 ### `justify-content` works on UIToolkit again
