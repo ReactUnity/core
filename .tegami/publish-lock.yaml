@@ -1,6 +1,6 @@
 core:changelogs:
-  - content: "---\npackages:\n  npm:@reactunity/renderer:\n    type: patch\n---\n\n### A custom Vite previewer lives in `previewer/`, not `public/previewer/`\n\nThe Vite preset now looks for your own previewer in a `previewer` folder next to your Vite config,\ninstead of in `public/previewer`. Vite copies `public/` into the build, and this preset builds into\nthe Unity project, so a previewer kept there landed in `Assets/Resources/react` on every\n`vite build`. It is now the same folder `react-unity-scripts` reads. Move the folder out of `public/`\nif you already set one up.\n\nThe `previewer` option also takes a folder path, relative to the Vite root, when the build lives\nsomewhere else:\n\n```ts\nreactUnity({ previewer: '../Builds/Previewer' })\n```\n\nThe folder is checked on each request, so a build copied in while the dev server runs is picked up\nwithout a restart. If the folder you name has no `index.html`, the dev server warns at startup and\nfalls back to the hosted previewer. Builds compressed with Gzip or Brotli now load even with\nUnity's decompression fallback off, because the dev server sends the `Content-Encoding` header they\nneed.\n"
-    filename: 2026-11-02-previewer-folder.md
+  - content: "---\npackages:\n  upm:com.reactunity.core:\n    type: patch\n  npm:@reactunity/renderer:\n    type: patch\n---\n\n### `justify-content` works on UIToolkit again\n\nSince 0.24.0, every `justify-content` value on UIToolkit landed one step off: `center` laid out as\n`flex-end`, `end` and `flex-end` as `space-between`, and so on. Yoga's upgrade added an `Auto` member\nat the front of its justify enum, and UIToolkit was casting that enum to its own `Justify` by number.\nThe two are now matched by name. UGUI was not affected.\n"
+    filename: 2026-12-02-uitoolkit-justify-content.md
     v: 0.0.0
 core:packages:
   - id: npm:@reactunity/monorepo
@@ -10,7 +10,7 @@ core:packages:
   - id: npm:@reactunity/material
     updated: true
   - changelogIds:
-      - 2026-11-02-previewer-folder.md
+      - 2026-12-02-uitoolkit-justify-content.md
     id: npm:@reactunity/renderer
     updated: true
   - id: npm:@reactunity/scripts
