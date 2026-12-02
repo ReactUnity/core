@@ -37,6 +37,32 @@ namespace ReactUnity.Tests.Editor.Renderer
         }
 
 
+        [EditorInjectableTest]
+        public IEnumerator JustifyContentMapsToTheSameUIToolkitValue()
+        {
+            yield return null;
+            var element = (Q("#test") as UIToolkitComponent<VisualElement>).Element;
+
+            var cases = new (string, Justify)[] {
+                ("flex-start", Justify.FlexStart),
+                ("start", Justify.FlexStart),
+                ("center", Justify.Center),
+                ("flex-end", Justify.FlexEnd),
+                ("end", Justify.FlexEnd),
+                ("space-between", Justify.SpaceBetween),
+                ("space-around", Justify.SpaceAround),
+            };
+
+            foreach (var (value, expected) in cases)
+            {
+                var sheet = Context.InsertStyle($"#test {{ justify-content: {value}; }}");
+                yield return null;
+                Assert.AreEqual(expected, element.resolvedStyle.justifyContent, value);
+                Context.RemoveStyle(sheet);
+            }
+        }
+
+
         [EditorInjectableTest(Style = "view { color: white; }")]
         public IEnumerator StyleSheetsCanHaveMediaConditions()
         {

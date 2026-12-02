@@ -136,7 +136,7 @@ namespace ReactUnity.UIToolkit
             TargetElement.style.alignContent = StylingHelpers.GetStyleEnumCustom<Align>(computed, LayoutProperties.AlignContent);
             TargetElement.style.alignItems = StylingHelpers.GetStyleEnumCustom<Align>(computed, LayoutProperties.AlignItems);
             TargetElement.style.alignSelf = StylingHelpers.GetStyleEnumCustom<Align>(computed, LayoutProperties.AlignSelf);
-            TargetElement.style.justifyContent = StylingHelpers.GetStyleEnumCustom<Justify>(computed, LayoutProperties.JustifyContent);
+            TargetElement.style.justifyContent = StylingHelpers.GetStyleJustify(computed, LayoutProperties.JustifyContent);
         }
 
         protected override void ApplyStylesSelf()
